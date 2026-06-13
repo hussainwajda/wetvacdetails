@@ -313,6 +313,8 @@ export function HeroSection() {
   // WebGL fluid simulation
   // ==========================================
   useEffect(() => {
+    if (window.matchMedia("(max-width: 1023px)").matches) return;
+
     const canvas = canvasRef.current;
     const image = imgRef.current;
 
@@ -721,13 +723,13 @@ export function HeroSection() {
               ref={imgRef}
               src="/hero-outlined.png"
               alt="Pristine car exterior detailing finish"
-              className="absolute inset-0 z-[1] w-full h-full object-cover opacity-0 pointer-events-none"
+              className="absolute inset-0 z-[1] hidden w-full h-full object-cover opacity-0 pointer-events-none lg:block"
             />
 
             {/* Fluid Canvas */}
             <canvas
               ref={canvasRef}
-              className="absolute inset-0 z-[2] w-full h-full cursor-pointer"
+              className="absolute inset-0 z-[2] hidden w-full h-full cursor-pointer lg:block"
             />
           </motion.div>
 
@@ -785,7 +787,7 @@ export function HeroSection() {
                 className="pointer-events-auto"
               >
                 <a
-                  href="#transformations"
+                  href="#gallery"
                   className="inline-flex items-center gap-3 bg-primary/10 backdrop-blur-md border border-primary/30 px-8 py-4 rounded-full text-foreground font-medium hover:bg-primary hover:text-primary-foreground transition-all duration-500"
                   data-hover
                 >

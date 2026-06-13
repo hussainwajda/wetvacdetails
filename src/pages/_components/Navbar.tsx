@@ -7,7 +7,7 @@ const navLinks = [
   { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
   { label: "Gallery", href: "#gallery" },
-  { label: "About", href: "#about" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -73,7 +73,7 @@ export default function Navbar() {
           </div>
 
           <div className="nav-actions">
-            <button type="button" className="btn-primary" onClick={() => scrollTo("#contact")}>
+            <button type="button" className="btn-primary" onClick={() => scrollTo("#pricing")}>
               Book Now
             </button>
             <button

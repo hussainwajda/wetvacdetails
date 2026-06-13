@@ -318,7 +318,8 @@ export default function BookingForm() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-background py-24 text-foreground">
+    <section id="pricing" className="relative overflow-hidden bg-background py-24 text-foreground">
+      <span id="contact" className="absolute left-0 top-0 h-px w-px overflow-hidden" aria-hidden="true" />
       <div className="section-inner">
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
@@ -335,7 +336,7 @@ export default function BookingForm() {
           </div>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-3">
           {packages.map((item) => {
             const activeVehicle = booking.selectedPackage === item.id ? booking.vehicleType : "coupe";
             const cardPrice = item.prices[activeVehicle];
@@ -345,7 +346,7 @@ export default function BookingForm() {
                 key={item.id}
                 layoutId={`booking-card-${item.id}`}
                 whileHover={{ y: -6 }}
-                className={`relative rounded-[24px] border bg-white/[0.035] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.28)] transition ${
+                className={`relative min-w-0 rounded-[24px] border bg-white/[0.035] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.28)] transition sm:p-6 ${
                   item.popular
                     ? "border-primary/60 ring-1 ring-primary/30 md:scale-[1.03]"
                     : "border-white/10 hover:border-primary/35"
@@ -360,9 +361,9 @@ export default function BookingForm() {
                 <h3 className="mt-3 text-2xl font-bold">{item.name}</h3>
                 <p className="mt-3 min-h-[54px] text-sm text-muted-foreground">{item.description}</p>
 
-                <div className="mt-6 flex items-center justify-between gap-4">
-                  <p className="font-sans text-4xl font-black text-foreground">{formatCurrency(cardPrice)}</p>
-                  <div className="flex rounded-full border border-white/10 bg-black/35 p-1 text-xs">
+                <div className="mt-6 flex min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="min-w-0 font-sans text-4xl font-black text-foreground">{formatCurrency(cardPrice)}</p>
+                  <div className="flex w-full min-w-0 rounded-full border border-white/10 bg-black/35 p-1 text-[11px] sm:w-auto sm:text-xs">
                     {(["coupe", "suv"] as VehicleType[]).map((type) => (
                       <button
                         key={type}
@@ -374,7 +375,7 @@ export default function BookingForm() {
                             vehicleType: type,
                           }));
                         }}
-                        className={`rounded-full px-3 py-1.5 transition ${
+                        className={`min-w-0 flex-1 whitespace-nowrap rounded-full px-2 py-1.5 text-center transition sm:flex-none sm:px-3 ${
                           activeVehicle === type && booking.selectedPackage === item.id
                             ? "bg-primary text-black"
                             : "text-muted-foreground hover:text-foreground"
