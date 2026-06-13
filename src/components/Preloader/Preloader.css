@@ -1,0 +1,141 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preloader__text-wrap {
+  position: relative;
+  display: inline-block;
+  margin-top: 4vh;
+  transform-origin: center center;
+  transition: none;
+}
+
+.preloader__text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 14rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.preloader__text--base {
+  color: #2a2a2a;
+  display: block;
+  position: relative;
+}
+
+.preloader__text-wrap--exit .preloader__text--base {
+  color: #00AAFF;
+}
+
+.preloader__text--blue {
+  color: #00AAFF;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.preloader__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.preloader__counter {
+  position: absolute;
+  bottom: calc(50% - 14vw);
+  right: calc(50% - 47vw);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.preloader__loading-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  color: #888888;
+  letter-spacing: 0.05em;
+}
+
+.preloader__number {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  color: #ffffff;
+  min-width: 3.5ch;
+  display: inline-block;
+}
+
+.preloader--exit {
+  animation: preloader-bg-exit 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.preloader__text-wrap--exit {
+  animation: preloader-text-scale 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.preloader__counter--exit {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+@keyframes preloader-text-scale {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    color: #00AAFF;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(18);
+    opacity: 0;
+  }
+}
+
+@keyframes preloader-bg-exit {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .preloader__text {
+    font-size: clamp(3rem, 15vw, 6rem);
+    white-space: normal;
+    text-align: center;
+    max-width: 90vw;
+  }
+
+  .preloader__counter {
+    bottom: calc(50% - 20vw);
+    right: 5vw;
+  }
+}
